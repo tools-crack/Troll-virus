@@ -1,0 +1,31 @@
+name: Build EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+
+    runs-on: windows-latest
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install
+      run: pip install -r requirements.txt
+
+    - name: Build
+      run: pyinstaller --onefile --noconsole troll.py
+
+    - name: Upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: exe
+        path: dist/*.exe
